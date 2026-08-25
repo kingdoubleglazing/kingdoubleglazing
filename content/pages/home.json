@@ -145,15 +145,15 @@
         },
         {
           "q": "How much does it cost?",
-          "a": "Most Melbourne homes land between $2,400 and $6,000 — use our Instant Estimate for your exact range."
+          "a": "Depends on which glass type you choose."
         },
         {
           "q": "What's the warranty?",
-          "a": "10 years on glass and workmanship, guaranteed in writing on every job."
+          "a": "10 years on glass and workmanship."
         },
         {
           "q": "What if I already have a quote from someone else?",
-          "a": "Send us any genuine quote and we'll beat it by 30%, guaranteed in writing."
+          "a": "Send us any genuine quote and we'll beat it by at least 10-30 percent all factors considered"
         }
       ],
       "_template": "faq"
