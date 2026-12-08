@@ -70,7 +70,7 @@ export async function submitQuote(
       email,
       phone,
       windowCount,
-      glassType:   option,
+      glassType:   acousticUpgrade ? `${option} + acoustic PVB` : option,
       estimateLow: serverTotal,
       estimateHigh: serverTotal,
       confirmToken,
