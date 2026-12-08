@@ -1,4 +1,4 @@
-import { tinaField } from 'tinacms/dist/react'
+import { tinaField } from 'tinacms/dist/tina-field'
 
 /**
  * Resolve the TinaCMS inline-edit identifier for a field on a live block/object.

@@ -7,13 +7,13 @@
     })
     return str
   }
-  export type Maybe<T> = T | null;
-export type InputMaybe<T> = Maybe<T>;
-export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
-export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
-export type MakeEmpty<T extends { [key: string]: unknown }, K extends keyof T> = { [_ in K]?: never };
+  import type { TinaMarkdownContent } from 'tinacms/dist/rich-text';
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+export type Maybe<T> = T | null;
+export type InputMaybe<T> = Maybe<T>;
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
   ID: { input: string; output: string; }
@@ -24,6 +24,8 @@ export type Scalars = {
   /** References another document, used as a foreign key */
   Reference: { input: any; output: any; }
   JSON: { input: any; output: any; }
+  /** A rich-text document, renderable by TinaMarkdown */
+  RichText: { input: TinaMarkdownContent; output: TinaMarkdownContent; }
 };
 
 export type SystemInfo = {
@@ -1735,89 +1737,604 @@ export type PricingOptionMutation = {
   tech?: InputMaybe<PricingOptionTechMutation>;
 };
 
-export type SettingsPartsFragment = { __typename: 'Settings', name?: string | null, legalName?: string | null, domain?: string | null, abn?: string | null, licenseNumber?: string | null, phone?: string | null, phoneTel?: string | null, phoneHref?: string | null, email?: string | null, notificationEmail?: string | null, footerTagline?: string | null, footerBio?: string | null, warrantyBlurb?: string | null, footerServicesHeading?: string | null, footerCompanyHeading?: string | null, emailCopy?: { __typename: 'SettingsEmailCopy', quoteConfirmSubject?: string | null, quoteConfirmHeading?: string | null, quoteConfirmIntro?: string | null, quoteConfirmSummaryLabel?: string | null, quoteConfirmContactNote?: string | null, contactNotifHeading?: string | null, contactNotifReplyNote?: string | null, quoteNotifConfirmButton?: string | null, quoteNotifConfirmNote?: string | null } | null, address?: { __typename: 'SettingsAddress', street?: string | null, suburb?: string | null, state?: string | null, postcode?: string | null, country?: string | null, display?: string | null } | null, social?: { __typename: 'SettingsSocial', facebook?: string | null, instagram?: string | null, google?: string | null } | null, logos?: { __typename: 'SettingsLogos', light?: string | null, dark?: string | null, icon?: string | null } | null, pricing?: { __typename: 'SettingsPricing', retrofitFromPerSqm?: number | null, retrofitFromDisplay?: string | null } | null, mainNav?: Array<{ __typename: 'SettingsMainNav', label?: string | null, href?: string | null } | null> | null, ctaNav?: { __typename: 'SettingsCtaNav', label?: string | null, href?: string | null } | null, footerServicesNav?: Array<{ __typename: 'SettingsFooterServicesNav', label?: string | null, href?: string | null } | null> | null, footerCompanyNav?: Array<{ __typename: 'SettingsFooterCompanyNav', label?: string | null, href?: string | null } | null> | null };
+export type StringFilter = {
+  startsWith?: string | null | undefined;
+  eq?: string | null | undefined;
+  exists?: boolean | null | undefined;
+  in?: Array<string | null | undefined> | null | undefined;
+};
 
-export type PagePartsFragment = { __typename: 'Page', galleryBlurb?: string | null, blocks?: Array<{ __typename: 'PageBlocksHero', variant?: string | null, badge?: string | null, headlineWhite?: string | null, headlineYellow?: string | null, subtext?: string | null, imageSrc?: string | null, imageAlt?: string | null, showWarrantyBadge?: boolean | null, adaptorCaption?: string | null, accentWord?: string | null, trustItems?: Array<string | null> | null, primaryCta?: { __typename: 'PageBlocksHeroPrimaryCta', label?: string | null, href?: string | null } | null, secondaryCta?: { __typename: 'PageBlocksHeroSecondaryCta', label?: string | null, href?: string | null } | null } | { __typename: 'PageBlocksTrustBar', items?: Array<{ __typename: 'PageBlocksTrustBarItems', iconKey?: string | null, label?: string | null } | null> | null } | { __typename: 'PageBlocksWhyRetrofit', eyebrow?: string | null, heading1?: string | null, heading2?: string | null, items?: Array<{ __typename: 'PageBlocksWhyRetrofitItems', iconKey?: string | null, headline?: string | null, sub?: string | null } | null> | null } | { __typename: 'PageBlocksProcessSteps', heading?: string | null, subheading?: string | null, cta?: { __typename: 'PageBlocksProcessStepsCta', label?: string | null, href?: string | null } | null, steps?: Array<{ __typename: 'PageBlocksProcessStepsSteps', title?: string | null, body?: string | null, callout?: string | null, imageSrc?: string | null, imageAlt?: string | null } | null> | null } | { __typename: 'PageBlocksEstimateCta', headline?: string | null, subtext?: string | null, caption?: string | null, cta?: { __typename: 'PageBlocksEstimateCtaCta', label?: string | null, href?: string | null } | null } | { __typename: 'PageBlocksFaq', heading?: string | null, subheading?: string | null, faqs?: Array<{ __typename: 'PageBlocksFaqFaqs', q?: string | null, a?: string | null } | null> | null } | { __typename: 'PageBlocksServiceSection', id?: string | null, eyebrow?: string | null, heading?: string | null, bodyText?: string | null, bullets?: Array<string | null> | null, variant?: string | null, imageSrc?: string | null, imageAlt?: string | null, primaryCta?: { __typename: 'PageBlocksServiceSectionPrimaryCta', label?: string | null, href?: string | null } | null, secondaryCta?: { __typename: 'PageBlocksServiceSectionSecondaryCta', label?: string | null, href?: string | null } | null } | { __typename: 'PageBlocksStoryWithStats', eyebrow?: string | null, paragraphs?: Array<string | null> | null, quote?: string | null, stats?: Array<{ __typename: 'PageBlocksStoryWithStatsStats', value?: string | null, label?: string | null } | null> | null } | { __typename: 'PageBlocksWarrantyCoverage', coveredEyebrow?: string | null, coveredHeading?: string | null, notCoveredEyebrow?: string | null, notCoveredHeading?: string | null, claimEyebrow?: string | null, claimSteps?: Array<string | null> | null, coveredItems?: Array<{ __typename: 'PageBlocksWarrantyCoverageCoveredItems', item?: string | null, detail?: string | null } | null> | null, notCoveredItems?: Array<{ __typename: 'PageBlocksWarrantyCoverageNotCoveredItems', item?: string | null, detail?: string | null } | null> | null } | { __typename: 'PageBlocksContactCards', phoneSublabel?: string | null, emailSublabel?: string | null, serviceAreaLabel?: string | null, serviceAreaValue?: string | null, areaSublabel?: string | null, emergencyLabel?: string | null, emergencyValue?: string | null, emergencySublabel?: string | null } | { __typename: 'PageBlocksContactForm', heading?: string | null } | { __typename: 'PageBlocksCtaBanner', heading?: string | null, subtext?: string | null, trustItems?: Array<string | null> | null, primaryCta?: { __typename: 'PageBlocksCtaBannerPrimaryCta', label?: string | null, href?: string | null } | null, secondaryCta?: { __typename: 'PageBlocksCtaBannerSecondaryCta', label?: string | null, href?: string | null } | null } | { __typename: 'PageBlocksGlassComparison', eyebrow?: string | null, heading?: string | null, subtext?: string | null, secondStoreySurcharge?: number | null, quieterLabel?: string | null, lessHeatLabel?: string | null, getMyPriceLabel?: string | null, selectedLabel?: string | null, specLinkLabel?: string | null, pressHint?: string | null, eastWestBold?: string | null, eastWestBody?: string | null, comparisonNote?: string | null, step1Label?: string | null, step1Heading?: string | null, measureInstruction?: string | null, measureNote?: string | null, addWindowLabel?: string | null, changeLabel?: string | null, step2Label?: string | null, yourQuoteLabel?: string | null, noMeasurementsHint?: string | null, accuracyNote?: string | null, measurementOffNote?: string | null, budgetPrompt?: string | null, sendQuoteLabel?: string | null, dialogTitle?: string | null, dialogDescription?: string | null, modalQuoteSummaryLabel?: string | null, modalSubmitLabel?: string | null, modalSendingLabel?: string | null, modalErrorMessage?: string | null, successEyebrow?: string | null, successTitle?: string | null, successBody?: string | null, startNewQuoteLabel?: string | null } | { __typename: 'PageBlocksGlassTechSpecs', eyebrow?: string | null, heading?: string | null, description?: string | null } | { __typename: 'PageBlocksAdaptorDisclosure', heading?: string | null, mobileSubtitle?: string | null, body1?: string | null, body2?: string | null } | { __typename: 'PageBlocksFreeAdvice', eyebrow?: string | null, headingLine1?: string | null, headingLine2?: string | null, body?: string | null, buttonLabel?: string | null } | { __typename: 'PageBlocksWhatElseStrip', eyebrow?: string | null, heading?: string | null, cta?: { __typename: 'PageBlocksWhatElseStripCta', label?: string | null, href?: string | null } | null, services?: Array<{ __typename: 'PageBlocksWhatElseStripServices', label?: string | null, href?: string | null } | null> | null } | { __typename: 'PageBlocksEmergencyStrip', boldText?: string | null, text?: string | null, cta?: { __typename: 'PageBlocksEmergencyStripCta', label?: string | null, href?: string | null } | null } | { __typename: 'PageBlocksOwnerBio', eyebrow?: string | null, name?: string | null, role?: string | null, imageSrc?: string | null, imageAlt?: string | null, paragraphs?: Array<string | null> | null, quote?: string | null, cta?: { __typename: 'PageBlocksOwnerBioCta', label?: string | null, href?: string | null } | null } | null> | null };
+export type SettingsEmailCopyFilter = {
+  quoteConfirmSubject?: StringFilter | null | undefined;
+  quoteConfirmHeading?: StringFilter | null | undefined;
+  quoteConfirmIntro?: StringFilter | null | undefined;
+  quoteConfirmSummaryLabel?: StringFilter | null | undefined;
+  quoteConfirmContactNote?: StringFilter | null | undefined;
+  contactNotifHeading?: StringFilter | null | undefined;
+  contactNotifReplyNote?: StringFilter | null | undefined;
+  quoteNotifConfirmButton?: StringFilter | null | undefined;
+  quoteNotifConfirmNote?: StringFilter | null | undefined;
+};
 
-export type GalleryPartsFragment = { __typename: 'Gallery', src?: string | null, alt?: string | null, category?: string | null, caption?: string | null, order?: number | null };
+export type SettingsAddressFilter = {
+  street?: StringFilter | null | undefined;
+  suburb?: StringFilter | null | undefined;
+  state?: StringFilter | null | undefined;
+  postcode?: StringFilter | null | undefined;
+  country?: StringFilter | null | undefined;
+  display?: StringFilter | null | undefined;
+};
 
-export type PricingOptionPartsFragment = { __typename: 'PricingOption', optionKey?: string | null, label?: string | null, sublabel?: string | null, spec?: string | null, pricePerSqm?: number | null, heatPct?: number | null, noisePct?: number | null, tech?: { __typename: 'PricingOptionTech', composition?: Array<string | null> | null, spacerMm?: number | null, lowE?: boolean | null, acousticPVB?: boolean | null, tinted?: boolean | null, bestFor?: string | null, rwRating?: string | null, notes?: string | null } | null };
+export type SettingsSocialFilter = {
+  facebook?: StringFilter | null | undefined;
+  instagram?: StringFilter | null | undefined;
+  google?: StringFilter | null | undefined;
+};
+
+export type ImageFilter = {
+  startsWith?: string | null | undefined;
+  eq?: string | null | undefined;
+  exists?: boolean | null | undefined;
+  in?: Array<string | null | undefined> | null | undefined;
+};
+
+export type SettingsLogosFilter = {
+  light?: ImageFilter | null | undefined;
+  dark?: ImageFilter | null | undefined;
+  icon?: ImageFilter | null | undefined;
+};
+
+export type NumberFilter = {
+  lt?: number | null | undefined;
+  lte?: number | null | undefined;
+  gte?: number | null | undefined;
+  gt?: number | null | undefined;
+  eq?: number | null | undefined;
+  exists?: boolean | null | undefined;
+  in?: Array<number | null | undefined> | null | undefined;
+};
+
+export type SettingsPricingFilter = {
+  retrofitFromPerSqm?: NumberFilter | null | undefined;
+  retrofitFromDisplay?: StringFilter | null | undefined;
+};
+
+export type SettingsMainNavFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
+export type SettingsCtaNavFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
+export type SettingsFooterServicesNavFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
+export type SettingsFooterCompanyNavFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
+export type SettingsFilter = {
+  name?: StringFilter | null | undefined;
+  legalName?: StringFilter | null | undefined;
+  domain?: StringFilter | null | undefined;
+  abn?: StringFilter | null | undefined;
+  licenseNumber?: StringFilter | null | undefined;
+  phone?: StringFilter | null | undefined;
+  phoneTel?: StringFilter | null | undefined;
+  phoneHref?: StringFilter | null | undefined;
+  email?: StringFilter | null | undefined;
+  notificationEmail?: StringFilter | null | undefined;
+  emailCopy?: SettingsEmailCopyFilter | null | undefined;
+  address?: SettingsAddressFilter | null | undefined;
+  social?: SettingsSocialFilter | null | undefined;
+  logos?: SettingsLogosFilter | null | undefined;
+  pricing?: SettingsPricingFilter | null | undefined;
+  footerTagline?: StringFilter | null | undefined;
+  footerBio?: StringFilter | null | undefined;
+  warrantyBlurb?: StringFilter | null | undefined;
+  mainNav?: SettingsMainNavFilter | null | undefined;
+  ctaNav?: SettingsCtaNavFilter | null | undefined;
+  footerServicesHeading?: StringFilter | null | undefined;
+  footerServicesNav?: SettingsFooterServicesNavFilter | null | undefined;
+  footerCompanyHeading?: StringFilter | null | undefined;
+  footerCompanyNav?: SettingsFooterCompanyNavFilter | null | undefined;
+};
+
+export type PageBlocksHeroPrimaryCtaFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
+export type PageBlocksHeroSecondaryCtaFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
+export type BooleanFilter = {
+  eq?: boolean | null | undefined;
+  exists?: boolean | null | undefined;
+};
+
+export type PageBlocksHeroFilter = {
+  variant?: StringFilter | null | undefined;
+  badge?: StringFilter | null | undefined;
+  headlineWhite?: StringFilter | null | undefined;
+  headlineYellow?: StringFilter | null | undefined;
+  subtext?: StringFilter | null | undefined;
+  primaryCta?: PageBlocksHeroPrimaryCtaFilter | null | undefined;
+  secondaryCta?: PageBlocksHeroSecondaryCtaFilter | null | undefined;
+  imageSrc?: ImageFilter | null | undefined;
+  imageAlt?: StringFilter | null | undefined;
+  showWarrantyBadge?: BooleanFilter | null | undefined;
+  adaptorCaption?: StringFilter | null | undefined;
+  accentWord?: StringFilter | null | undefined;
+  trustItems?: StringFilter | null | undefined;
+};
+
+export type PageBlocksTrustBarItemsFilter = {
+  iconKey?: StringFilter | null | undefined;
+  label?: StringFilter | null | undefined;
+};
+
+export type PageBlocksTrustBarFilter = {
+  items?: PageBlocksTrustBarItemsFilter | null | undefined;
+};
+
+export type PageBlocksWhyRetrofitItemsFilter = {
+  iconKey?: StringFilter | null | undefined;
+  headline?: StringFilter | null | undefined;
+  sub?: StringFilter | null | undefined;
+};
+
+export type PageBlocksWhyRetrofitFilter = {
+  eyebrow?: StringFilter | null | undefined;
+  heading1?: StringFilter | null | undefined;
+  heading2?: StringFilter | null | undefined;
+  items?: PageBlocksWhyRetrofitItemsFilter | null | undefined;
+};
+
+export type PageBlocksProcessStepsCtaFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
+export type PageBlocksProcessStepsStepsFilter = {
+  title?: StringFilter | null | undefined;
+  body?: StringFilter | null | undefined;
+  callout?: StringFilter | null | undefined;
+  imageSrc?: ImageFilter | null | undefined;
+  imageAlt?: StringFilter | null | undefined;
+};
+
+export type PageBlocksProcessStepsFilter = {
+  heading?: StringFilter | null | undefined;
+  subheading?: StringFilter | null | undefined;
+  cta?: PageBlocksProcessStepsCtaFilter | null | undefined;
+  steps?: PageBlocksProcessStepsStepsFilter | null | undefined;
+};
+
+export type PageBlocksEstimateCtaCtaFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
+export type PageBlocksEstimateCtaFilter = {
+  headline?: StringFilter | null | undefined;
+  subtext?: StringFilter | null | undefined;
+  cta?: PageBlocksEstimateCtaCtaFilter | null | undefined;
+  caption?: StringFilter | null | undefined;
+};
+
+export type PageBlocksFaqFaqsFilter = {
+  q?: StringFilter | null | undefined;
+  a?: StringFilter | null | undefined;
+};
+
+export type PageBlocksFaqFilter = {
+  heading?: StringFilter | null | undefined;
+  subheading?: StringFilter | null | undefined;
+  faqs?: PageBlocksFaqFaqsFilter | null | undefined;
+};
+
+export type PageBlocksServiceSectionPrimaryCtaFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
+export type PageBlocksServiceSectionSecondaryCtaFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
+export type PageBlocksServiceSectionFilter = {
+  id?: StringFilter | null | undefined;
+  eyebrow?: StringFilter | null | undefined;
+  heading?: StringFilter | null | undefined;
+  bodyText?: StringFilter | null | undefined;
+  bullets?: StringFilter | null | undefined;
+  variant?: StringFilter | null | undefined;
+  imageSrc?: ImageFilter | null | undefined;
+  imageAlt?: StringFilter | null | undefined;
+  primaryCta?: PageBlocksServiceSectionPrimaryCtaFilter | null | undefined;
+  secondaryCta?: PageBlocksServiceSectionSecondaryCtaFilter | null | undefined;
+};
+
+export type PageBlocksStoryWithStatsStatsFilter = {
+  value?: StringFilter | null | undefined;
+  label?: StringFilter | null | undefined;
+};
+
+export type PageBlocksStoryWithStatsFilter = {
+  eyebrow?: StringFilter | null | undefined;
+  paragraphs?: StringFilter | null | undefined;
+  quote?: StringFilter | null | undefined;
+  stats?: PageBlocksStoryWithStatsStatsFilter | null | undefined;
+};
+
+export type PageBlocksWarrantyCoverageCoveredItemsFilter = {
+  item?: StringFilter | null | undefined;
+  detail?: StringFilter | null | undefined;
+};
+
+export type PageBlocksWarrantyCoverageNotCoveredItemsFilter = {
+  item?: StringFilter | null | undefined;
+  detail?: StringFilter | null | undefined;
+};
+
+export type PageBlocksWarrantyCoverageFilter = {
+  coveredEyebrow?: StringFilter | null | undefined;
+  coveredHeading?: StringFilter | null | undefined;
+  notCoveredEyebrow?: StringFilter | null | undefined;
+  notCoveredHeading?: StringFilter | null | undefined;
+  claimEyebrow?: StringFilter | null | undefined;
+  coveredItems?: PageBlocksWarrantyCoverageCoveredItemsFilter | null | undefined;
+  notCoveredItems?: PageBlocksWarrantyCoverageNotCoveredItemsFilter | null | undefined;
+  claimSteps?: StringFilter | null | undefined;
+};
+
+export type PageBlocksContactCardsFilter = {
+  phoneSublabel?: StringFilter | null | undefined;
+  emailSublabel?: StringFilter | null | undefined;
+  serviceAreaLabel?: StringFilter | null | undefined;
+  serviceAreaValue?: StringFilter | null | undefined;
+  areaSublabel?: StringFilter | null | undefined;
+  emergencyLabel?: StringFilter | null | undefined;
+  emergencyValue?: StringFilter | null | undefined;
+  emergencySublabel?: StringFilter | null | undefined;
+};
+
+export type PageBlocksContactFormFilter = {
+  heading?: StringFilter | null | undefined;
+};
+
+export type PageBlocksCtaBannerPrimaryCtaFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
+export type PageBlocksCtaBannerSecondaryCtaFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
+export type PageBlocksCtaBannerFilter = {
+  heading?: StringFilter | null | undefined;
+  subtext?: StringFilter | null | undefined;
+  primaryCta?: PageBlocksCtaBannerPrimaryCtaFilter | null | undefined;
+  secondaryCta?: PageBlocksCtaBannerSecondaryCtaFilter | null | undefined;
+  trustItems?: StringFilter | null | undefined;
+};
+
+export type PageBlocksGlassComparisonFilter = {
+  eyebrow?: StringFilter | null | undefined;
+  heading?: StringFilter | null | undefined;
+  subtext?: StringFilter | null | undefined;
+  secondStoreySurcharge?: NumberFilter | null | undefined;
+  quieterLabel?: StringFilter | null | undefined;
+  lessHeatLabel?: StringFilter | null | undefined;
+  getMyPriceLabel?: StringFilter | null | undefined;
+  selectedLabel?: StringFilter | null | undefined;
+  specLinkLabel?: StringFilter | null | undefined;
+  pressHint?: StringFilter | null | undefined;
+  eastWestBold?: StringFilter | null | undefined;
+  eastWestBody?: StringFilter | null | undefined;
+  comparisonNote?: StringFilter | null | undefined;
+  step1Label?: StringFilter | null | undefined;
+  step1Heading?: StringFilter | null | undefined;
+  measureInstruction?: StringFilter | null | undefined;
+  measureNote?: StringFilter | null | undefined;
+  addWindowLabel?: StringFilter | null | undefined;
+  changeLabel?: StringFilter | null | undefined;
+  step2Label?: StringFilter | null | undefined;
+  yourQuoteLabel?: StringFilter | null | undefined;
+  noMeasurementsHint?: StringFilter | null | undefined;
+  accuracyNote?: StringFilter | null | undefined;
+  measurementOffNote?: StringFilter | null | undefined;
+  budgetPrompt?: StringFilter | null | undefined;
+  sendQuoteLabel?: StringFilter | null | undefined;
+  dialogTitle?: StringFilter | null | undefined;
+  dialogDescription?: StringFilter | null | undefined;
+  modalQuoteSummaryLabel?: StringFilter | null | undefined;
+  modalSubmitLabel?: StringFilter | null | undefined;
+  modalSendingLabel?: StringFilter | null | undefined;
+  modalErrorMessage?: StringFilter | null | undefined;
+  successEyebrow?: StringFilter | null | undefined;
+  successTitle?: StringFilter | null | undefined;
+  successBody?: StringFilter | null | undefined;
+  startNewQuoteLabel?: StringFilter | null | undefined;
+};
+
+export type PageBlocksGlassTechSpecsFilter = {
+  eyebrow?: StringFilter | null | undefined;
+  heading?: StringFilter | null | undefined;
+  description?: StringFilter | null | undefined;
+};
+
+export type PageBlocksAdaptorDisclosureFilter = {
+  heading?: StringFilter | null | undefined;
+  mobileSubtitle?: StringFilter | null | undefined;
+  body1?: StringFilter | null | undefined;
+  body2?: StringFilter | null | undefined;
+};
+
+export type PageBlocksFreeAdviceFilter = {
+  eyebrow?: StringFilter | null | undefined;
+  headingLine1?: StringFilter | null | undefined;
+  headingLine2?: StringFilter | null | undefined;
+  body?: StringFilter | null | undefined;
+  buttonLabel?: StringFilter | null | undefined;
+};
+
+export type PageBlocksWhatElseStripCtaFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
+export type PageBlocksWhatElseStripServicesFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
+export type PageBlocksWhatElseStripFilter = {
+  eyebrow?: StringFilter | null | undefined;
+  heading?: StringFilter | null | undefined;
+  cta?: PageBlocksWhatElseStripCtaFilter | null | undefined;
+  services?: PageBlocksWhatElseStripServicesFilter | null | undefined;
+};
+
+export type PageBlocksEmergencyStripCtaFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
+export type PageBlocksEmergencyStripFilter = {
+  boldText?: StringFilter | null | undefined;
+  text?: StringFilter | null | undefined;
+  cta?: PageBlocksEmergencyStripCtaFilter | null | undefined;
+};
+
+export type PageBlocksOwnerBioCtaFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
+export type PageBlocksOwnerBioFilter = {
+  eyebrow?: StringFilter | null | undefined;
+  name?: StringFilter | null | undefined;
+  role?: StringFilter | null | undefined;
+  imageSrc?: ImageFilter | null | undefined;
+  imageAlt?: StringFilter | null | undefined;
+  paragraphs?: StringFilter | null | undefined;
+  quote?: StringFilter | null | undefined;
+  cta?: PageBlocksOwnerBioCtaFilter | null | undefined;
+};
+
+export type PageBlocksFilter = {
+  hero?: PageBlocksHeroFilter | null | undefined;
+  trustBar?: PageBlocksTrustBarFilter | null | undefined;
+  whyRetrofit?: PageBlocksWhyRetrofitFilter | null | undefined;
+  processSteps?: PageBlocksProcessStepsFilter | null | undefined;
+  estimateCta?: PageBlocksEstimateCtaFilter | null | undefined;
+  faq?: PageBlocksFaqFilter | null | undefined;
+  serviceSection?: PageBlocksServiceSectionFilter | null | undefined;
+  storyWithStats?: PageBlocksStoryWithStatsFilter | null | undefined;
+  warrantyCoverage?: PageBlocksWarrantyCoverageFilter | null | undefined;
+  contactCards?: PageBlocksContactCardsFilter | null | undefined;
+  contactForm?: PageBlocksContactFormFilter | null | undefined;
+  ctaBanner?: PageBlocksCtaBannerFilter | null | undefined;
+  glassComparison?: PageBlocksGlassComparisonFilter | null | undefined;
+  glassTechSpecs?: PageBlocksGlassTechSpecsFilter | null | undefined;
+  adaptorDisclosure?: PageBlocksAdaptorDisclosureFilter | null | undefined;
+  freeAdvice?: PageBlocksFreeAdviceFilter | null | undefined;
+  whatElseStrip?: PageBlocksWhatElseStripFilter | null | undefined;
+  emergencyStrip?: PageBlocksEmergencyStripFilter | null | undefined;
+  ownerBio?: PageBlocksOwnerBioFilter | null | undefined;
+};
+
+export type PageFilter = {
+  galleryBlurb?: StringFilter | null | undefined;
+  blocks?: PageBlocksFilter | null | undefined;
+};
+
+export type GalleryFilter = {
+  src?: ImageFilter | null | undefined;
+  alt?: StringFilter | null | undefined;
+  category?: StringFilter | null | undefined;
+  caption?: StringFilter | null | undefined;
+  order?: NumberFilter | null | undefined;
+};
+
+export type PricingOptionTechFilter = {
+  composition?: StringFilter | null | undefined;
+  spacerMm?: NumberFilter | null | undefined;
+  lowE?: BooleanFilter | null | undefined;
+  acousticPVB?: BooleanFilter | null | undefined;
+  tinted?: BooleanFilter | null | undefined;
+  bestFor?: StringFilter | null | undefined;
+  rwRating?: StringFilter | null | undefined;
+  notes?: StringFilter | null | undefined;
+};
+
+export type PricingOptionFilter = {
+  optionKey?: StringFilter | null | undefined;
+  label?: StringFilter | null | undefined;
+  sublabel?: StringFilter | null | undefined;
+  spec?: StringFilter | null | undefined;
+  pricePerSqm?: NumberFilter | null | undefined;
+  heatPct?: NumberFilter | null | undefined;
+  noisePct?: NumberFilter | null | undefined;
+  tech?: PricingOptionTechFilter | null | undefined;
+};
+
+export type SettingsPartsFragment = { __typename: 'Settings', name: string | null, legalName: string | null, domain: string | null, abn: string | null, licenseNumber: string | null, phone: string | null, phoneTel: string | null, phoneHref: string | null, email: string | null, notificationEmail: string | null, footerTagline: string | null, footerBio: string | null, warrantyBlurb: string | null, footerServicesHeading: string | null, footerCompanyHeading: string | null, emailCopy: { __typename: 'SettingsEmailCopy', quoteConfirmSubject: string | null, quoteConfirmHeading: string | null, quoteConfirmIntro: string | null, quoteConfirmSummaryLabel: string | null, quoteConfirmContactNote: string | null, contactNotifHeading: string | null, contactNotifReplyNote: string | null, quoteNotifConfirmButton: string | null, quoteNotifConfirmNote: string | null } | null, address: { __typename: 'SettingsAddress', street: string | null, suburb: string | null, state: string | null, postcode: string | null, country: string | null, display: string | null } | null, social: { __typename: 'SettingsSocial', facebook: string | null, instagram: string | null, google: string | null } | null, logos: { __typename: 'SettingsLogos', light: string | null, dark: string | null, icon: string | null } | null, pricing: { __typename: 'SettingsPricing', retrofitFromPerSqm: number | null, retrofitFromDisplay: string | null } | null, mainNav: Array<{ __typename: 'SettingsMainNav', label: string | null, href: string | null } | null> | null, ctaNav: { __typename: 'SettingsCtaNav', label: string | null, href: string | null } | null, footerServicesNav: Array<{ __typename: 'SettingsFooterServicesNav', label: string | null, href: string | null } | null> | null, footerCompanyNav: Array<{ __typename: 'SettingsFooterCompanyNav', label: string | null, href: string | null } | null> | null };
+
+export type PagePartsFragment = { __typename: 'Page', galleryBlurb: string | null, blocks: Array<
+    | { __typename: 'PageBlocksHero', variant: string | null, badge: string | null, headlineWhite: string | null, headlineYellow: string | null, subtext: string | null, imageSrc: string | null, imageAlt: string | null, showWarrantyBadge: boolean | null, adaptorCaption: string | null, accentWord: string | null, trustItems: Array<string | null> | null, primaryCta: { __typename: 'PageBlocksHeroPrimaryCta', label: string | null, href: string | null } | null, secondaryCta: { __typename: 'PageBlocksHeroSecondaryCta', label: string | null, href: string | null } | null }
+    | { __typename: 'PageBlocksTrustBar', items: Array<{ __typename: 'PageBlocksTrustBarItems', iconKey: string | null, label: string | null } | null> | null }
+    | { __typename: 'PageBlocksWhyRetrofit', eyebrow: string | null, heading1: string | null, heading2: string | null, items: Array<{ __typename: 'PageBlocksWhyRetrofitItems', iconKey: string | null, headline: string | null, sub: string | null } | null> | null }
+    | { __typename: 'PageBlocksProcessSteps', heading: string | null, subheading: string | null, cta: { __typename: 'PageBlocksProcessStepsCta', label: string | null, href: string | null } | null, steps: Array<{ __typename: 'PageBlocksProcessStepsSteps', title: string | null, body: string | null, callout: string | null, imageSrc: string | null, imageAlt: string | null } | null> | null }
+    | { __typename: 'PageBlocksEstimateCta', headline: string | null, subtext: string | null, caption: string | null, cta: { __typename: 'PageBlocksEstimateCtaCta', label: string | null, href: string | null } | null }
+    | { __typename: 'PageBlocksFaq', heading: string | null, subheading: string | null, faqs: Array<{ __typename: 'PageBlocksFaqFaqs', q: string | null, a: string | null } | null> | null }
+    | { __typename: 'PageBlocksServiceSection', id: string | null, eyebrow: string | null, heading: string | null, bodyText: string | null, bullets: Array<string | null> | null, variant: string | null, imageSrc: string | null, imageAlt: string | null, primaryCta: { __typename: 'PageBlocksServiceSectionPrimaryCta', label: string | null, href: string | null } | null, secondaryCta: { __typename: 'PageBlocksServiceSectionSecondaryCta', label: string | null, href: string | null } | null }
+    | { __typename: 'PageBlocksStoryWithStats', eyebrow: string | null, paragraphs: Array<string | null> | null, quote: string | null, stats: Array<{ __typename: 'PageBlocksStoryWithStatsStats', value: string | null, label: string | null } | null> | null }
+    | { __typename: 'PageBlocksWarrantyCoverage', coveredEyebrow: string | null, coveredHeading: string | null, notCoveredEyebrow: string | null, notCoveredHeading: string | null, claimEyebrow: string | null, claimSteps: Array<string | null> | null, coveredItems: Array<{ __typename: 'PageBlocksWarrantyCoverageCoveredItems', item: string | null, detail: string | null } | null> | null, notCoveredItems: Array<{ __typename: 'PageBlocksWarrantyCoverageNotCoveredItems', item: string | null, detail: string | null } | null> | null }
+    | { __typename: 'PageBlocksContactCards', phoneSublabel: string | null, emailSublabel: string | null, serviceAreaLabel: string | null, serviceAreaValue: string | null, areaSublabel: string | null, emergencyLabel: string | null, emergencyValue: string | null, emergencySublabel: string | null }
+    | { __typename: 'PageBlocksContactForm', heading: string | null }
+    | { __typename: 'PageBlocksCtaBanner', heading: string | null, subtext: string | null, trustItems: Array<string | null> | null, primaryCta: { __typename: 'PageBlocksCtaBannerPrimaryCta', label: string | null, href: string | null } | null, secondaryCta: { __typename: 'PageBlocksCtaBannerSecondaryCta', label: string | null, href: string | null } | null }
+    | { __typename: 'PageBlocksGlassComparison', eyebrow: string | null, heading: string | null, subtext: string | null, secondStoreySurcharge: number | null, quieterLabel: string | null, lessHeatLabel: string | null, getMyPriceLabel: string | null, selectedLabel: string | null, specLinkLabel: string | null, pressHint: string | null, eastWestBold: string | null, eastWestBody: string | null, comparisonNote: string | null, step1Label: string | null, step1Heading: string | null, measureInstruction: string | null, measureNote: string | null, addWindowLabel: string | null, changeLabel: string | null, step2Label: string | null, yourQuoteLabel: string | null, noMeasurementsHint: string | null, accuracyNote: string | null, measurementOffNote: string | null, budgetPrompt: string | null, sendQuoteLabel: string | null, dialogTitle: string | null, dialogDescription: string | null, modalQuoteSummaryLabel: string | null, modalSubmitLabel: string | null, modalSendingLabel: string | null, modalErrorMessage: string | null, successEyebrow: string | null, successTitle: string | null, successBody: string | null, startNewQuoteLabel: string | null }
+    | { __typename: 'PageBlocksGlassTechSpecs', eyebrow: string | null, heading: string | null, description: string | null }
+    | { __typename: 'PageBlocksAdaptorDisclosure', heading: string | null, mobileSubtitle: string | null, body1: string | null, body2: string | null }
+    | { __typename: 'PageBlocksFreeAdvice', eyebrow: string | null, headingLine1: string | null, headingLine2: string | null, body: string | null, buttonLabel: string | null }
+    | { __typename: 'PageBlocksWhatElseStrip', eyebrow: string | null, heading: string | null, cta: { __typename: 'PageBlocksWhatElseStripCta', label: string | null, href: string | null } | null, services: Array<{ __typename: 'PageBlocksWhatElseStripServices', label: string | null, href: string | null } | null> | null }
+    | { __typename: 'PageBlocksEmergencyStrip', boldText: string | null, text: string | null, cta: { __typename: 'PageBlocksEmergencyStripCta', label: string | null, href: string | null } | null }
+    | { __typename: 'PageBlocksOwnerBio', eyebrow: string | null, name: string | null, role: string | null, imageSrc: string | null, imageAlt: string | null, paragraphs: Array<string | null> | null, quote: string | null, cta: { __typename: 'PageBlocksOwnerBioCta', label: string | null, href: string | null } | null }
+   | null> | null };
+
+export type GalleryPartsFragment = { __typename: 'Gallery', src: string | null, alt: string | null, category: string | null, caption: string | null, order: number | null };
+
+export type PricingOptionPartsFragment = { __typename: 'PricingOption', optionKey: string | null, label: string | null, sublabel: string | null, spec: string | null, pricePerSqm: number | null, heatPct: number | null, noisePct: number | null, tech: { __typename: 'PricingOptionTech', composition: Array<string | null> | null, spacerMm: number | null, lowE: boolean | null, acousticPVB: boolean | null, tinted: boolean | null, bestFor: string | null, rwRating: string | null, notes: string | null } | null };
 
 export type SettingsQueryVariables = Exact<{
-  relativePath: Scalars['String']['input'];
+  relativePath: string;
 }>;
 
 
-export type SettingsQuery = { __typename?: 'Query', settings: { __typename: 'Settings', id: string, name?: string | null, legalName?: string | null, domain?: string | null, abn?: string | null, licenseNumber?: string | null, phone?: string | null, phoneTel?: string | null, phoneHref?: string | null, email?: string | null, notificationEmail?: string | null, footerTagline?: string | null, footerBio?: string | null, warrantyBlurb?: string | null, footerServicesHeading?: string | null, footerCompanyHeading?: string | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, emailCopy?: { __typename: 'SettingsEmailCopy', quoteConfirmSubject?: string | null, quoteConfirmHeading?: string | null, quoteConfirmIntro?: string | null, quoteConfirmSummaryLabel?: string | null, quoteConfirmContactNote?: string | null, contactNotifHeading?: string | null, contactNotifReplyNote?: string | null, quoteNotifConfirmButton?: string | null, quoteNotifConfirmNote?: string | null } | null, address?: { __typename: 'SettingsAddress', street?: string | null, suburb?: string | null, state?: string | null, postcode?: string | null, country?: string | null, display?: string | null } | null, social?: { __typename: 'SettingsSocial', facebook?: string | null, instagram?: string | null, google?: string | null } | null, logos?: { __typename: 'SettingsLogos', light?: string | null, dark?: string | null, icon?: string | null } | null, pricing?: { __typename: 'SettingsPricing', retrofitFromPerSqm?: number | null, retrofitFromDisplay?: string | null } | null, mainNav?: Array<{ __typename: 'SettingsMainNav', label?: string | null, href?: string | null } | null> | null, ctaNav?: { __typename: 'SettingsCtaNav', label?: string | null, href?: string | null } | null, footerServicesNav?: Array<{ __typename: 'SettingsFooterServicesNav', label?: string | null, href?: string | null } | null> | null, footerCompanyNav?: Array<{ __typename: 'SettingsFooterCompanyNav', label?: string | null, href?: string | null } | null> | null } };
+export type SettingsQuery = { settings: { __typename: 'Settings', id: string, name: string | null, legalName: string | null, domain: string | null, abn: string | null, licenseNumber: string | null, phone: string | null, phoneTel: string | null, phoneHref: string | null, email: string | null, notificationEmail: string | null, footerTagline: string | null, footerBio: string | null, warrantyBlurb: string | null, footerServicesHeading: string | null, footerCompanyHeading: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, emailCopy: { __typename: 'SettingsEmailCopy', quoteConfirmSubject: string | null, quoteConfirmHeading: string | null, quoteConfirmIntro: string | null, quoteConfirmSummaryLabel: string | null, quoteConfirmContactNote: string | null, contactNotifHeading: string | null, contactNotifReplyNote: string | null, quoteNotifConfirmButton: string | null, quoteNotifConfirmNote: string | null } | null, address: { __typename: 'SettingsAddress', street: string | null, suburb: string | null, state: string | null, postcode: string | null, country: string | null, display: string | null } | null, social: { __typename: 'SettingsSocial', facebook: string | null, instagram: string | null, google: string | null } | null, logos: { __typename: 'SettingsLogos', light: string | null, dark: string | null, icon: string | null } | null, pricing: { __typename: 'SettingsPricing', retrofitFromPerSqm: number | null, retrofitFromDisplay: string | null } | null, mainNav: Array<{ __typename: 'SettingsMainNav', label: string | null, href: string | null } | null> | null, ctaNav: { __typename: 'SettingsCtaNav', label: string | null, href: string | null } | null, footerServicesNav: Array<{ __typename: 'SettingsFooterServicesNav', label: string | null, href: string | null } | null> | null, footerCompanyNav: Array<{ __typename: 'SettingsFooterCompanyNav', label: string | null, href: string | null } | null> | null } };
 
 export type SettingsConnectionQueryVariables = Exact<{
-  before?: InputMaybe<Scalars['String']['input']>;
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Float']['input']>;
-  last?: InputMaybe<Scalars['Float']['input']>;
-  sort?: InputMaybe<Scalars['String']['input']>;
-  filter?: InputMaybe<SettingsFilter>;
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: SettingsFilter | null | undefined;
 }>;
 
 
-export type SettingsConnectionQuery = { __typename?: 'Query', settingsConnection: { __typename?: 'SettingsConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'SettingsConnectionEdges', cursor: string, node?: { __typename: 'Settings', id: string, name?: string | null, legalName?: string | null, domain?: string | null, abn?: string | null, licenseNumber?: string | null, phone?: string | null, phoneTel?: string | null, phoneHref?: string | null, email?: string | null, notificationEmail?: string | null, footerTagline?: string | null, footerBio?: string | null, warrantyBlurb?: string | null, footerServicesHeading?: string | null, footerCompanyHeading?: string | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, emailCopy?: { __typename: 'SettingsEmailCopy', quoteConfirmSubject?: string | null, quoteConfirmHeading?: string | null, quoteConfirmIntro?: string | null, quoteConfirmSummaryLabel?: string | null, quoteConfirmContactNote?: string | null, contactNotifHeading?: string | null, contactNotifReplyNote?: string | null, quoteNotifConfirmButton?: string | null, quoteNotifConfirmNote?: string | null } | null, address?: { __typename: 'SettingsAddress', street?: string | null, suburb?: string | null, state?: string | null, postcode?: string | null, country?: string | null, display?: string | null } | null, social?: { __typename: 'SettingsSocial', facebook?: string | null, instagram?: string | null, google?: string | null } | null, logos?: { __typename: 'SettingsLogos', light?: string | null, dark?: string | null, icon?: string | null } | null, pricing?: { __typename: 'SettingsPricing', retrofitFromPerSqm?: number | null, retrofitFromDisplay?: string | null } | null, mainNav?: Array<{ __typename: 'SettingsMainNav', label?: string | null, href?: string | null } | null> | null, ctaNav?: { __typename: 'SettingsCtaNav', label?: string | null, href?: string | null } | null, footerServicesNav?: Array<{ __typename: 'SettingsFooterServicesNav', label?: string | null, href?: string | null } | null> | null, footerCompanyNav?: Array<{ __typename: 'SettingsFooterCompanyNav', label?: string | null, href?: string | null } | null> | null } | null } | null> | null } };
+export type SettingsConnectionQuery = { settingsConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Settings', id: string, name: string | null, legalName: string | null, domain: string | null, abn: string | null, licenseNumber: string | null, phone: string | null, phoneTel: string | null, phoneHref: string | null, email: string | null, notificationEmail: string | null, footerTagline: string | null, footerBio: string | null, warrantyBlurb: string | null, footerServicesHeading: string | null, footerCompanyHeading: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, emailCopy: { __typename: 'SettingsEmailCopy', quoteConfirmSubject: string | null, quoteConfirmHeading: string | null, quoteConfirmIntro: string | null, quoteConfirmSummaryLabel: string | null, quoteConfirmContactNote: string | null, contactNotifHeading: string | null, contactNotifReplyNote: string | null, quoteNotifConfirmButton: string | null, quoteNotifConfirmNote: string | null } | null, address: { __typename: 'SettingsAddress', street: string | null, suburb: string | null, state: string | null, postcode: string | null, country: string | null, display: string | null } | null, social: { __typename: 'SettingsSocial', facebook: string | null, instagram: string | null, google: string | null } | null, logos: { __typename: 'SettingsLogos', light: string | null, dark: string | null, icon: string | null } | null, pricing: { __typename: 'SettingsPricing', retrofitFromPerSqm: number | null, retrofitFromDisplay: string | null } | null, mainNav: Array<{ __typename: 'SettingsMainNav', label: string | null, href: string | null } | null> | null, ctaNav: { __typename: 'SettingsCtaNav', label: string | null, href: string | null } | null, footerServicesNav: Array<{ __typename: 'SettingsFooterServicesNav', label: string | null, href: string | null } | null> | null, footerCompanyNav: Array<{ __typename: 'SettingsFooterCompanyNav', label: string | null, href: string | null } | null> | null } | null } | null> | null } };
 
 export type PageQueryVariables = Exact<{
-  relativePath: Scalars['String']['input'];
+  relativePath: string;
 }>;
 
 
-export type PageQuery = { __typename?: 'Query', page: { __typename: 'Page', id: string, galleryBlurb?: string | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, blocks?: Array<{ __typename: 'PageBlocksHero', variant?: string | null, badge?: string | null, headlineWhite?: string | null, headlineYellow?: string | null, subtext?: string | null, imageSrc?: string | null, imageAlt?: string | null, showWarrantyBadge?: boolean | null, adaptorCaption?: string | null, accentWord?: string | null, trustItems?: Array<string | null> | null, primaryCta?: { __typename: 'PageBlocksHeroPrimaryCta', label?: string | null, href?: string | null } | null, secondaryCta?: { __typename: 'PageBlocksHeroSecondaryCta', label?: string | null, href?: string | null } | null } | { __typename: 'PageBlocksTrustBar', items?: Array<{ __typename: 'PageBlocksTrustBarItems', iconKey?: string | null, label?: string | null } | null> | null } | { __typename: 'PageBlocksWhyRetrofit', eyebrow?: string | null, heading1?: string | null, heading2?: string | null, items?: Array<{ __typename: 'PageBlocksWhyRetrofitItems', iconKey?: string | null, headline?: string | null, sub?: string | null } | null> | null } | { __typename: 'PageBlocksProcessSteps', heading?: string | null, subheading?: string | null, cta?: { __typename: 'PageBlocksProcessStepsCta', label?: string | null, href?: string | null } | null, steps?: Array<{ __typename: 'PageBlocksProcessStepsSteps', title?: string | null, body?: string | null, callout?: string | null, imageSrc?: string | null, imageAlt?: string | null } | null> | null } | { __typename: 'PageBlocksEstimateCta', headline?: string | null, subtext?: string | null, caption?: string | null, cta?: { __typename: 'PageBlocksEstimateCtaCta', label?: string | null, href?: string | null } | null } | { __typename: 'PageBlocksFaq', heading?: string | null, subheading?: string | null, faqs?: Array<{ __typename: 'PageBlocksFaqFaqs', q?: string | null, a?: string | null } | null> | null } | { __typename: 'PageBlocksServiceSection', id?: string | null, eyebrow?: string | null, heading?: string | null, bodyText?: string | null, bullets?: Array<string | null> | null, variant?: string | null, imageSrc?: string | null, imageAlt?: string | null, primaryCta?: { __typename: 'PageBlocksServiceSectionPrimaryCta', label?: string | null, href?: string | null } | null, secondaryCta?: { __typename: 'PageBlocksServiceSectionSecondaryCta', label?: string | null, href?: string | null } | null } | { __typename: 'PageBlocksStoryWithStats', eyebrow?: string | null, paragraphs?: Array<string | null> | null, quote?: string | null, stats?: Array<{ __typename: 'PageBlocksStoryWithStatsStats', value?: string | null, label?: string | null } | null> | null } | { __typename: 'PageBlocksWarrantyCoverage', coveredEyebrow?: string | null, coveredHeading?: string | null, notCoveredEyebrow?: string | null, notCoveredHeading?: string | null, claimEyebrow?: string | null, claimSteps?: Array<string | null> | null, coveredItems?: Array<{ __typename: 'PageBlocksWarrantyCoverageCoveredItems', item?: string | null, detail?: string | null } | null> | null, notCoveredItems?: Array<{ __typename: 'PageBlocksWarrantyCoverageNotCoveredItems', item?: string | null, detail?: string | null } | null> | null } | { __typename: 'PageBlocksContactCards', phoneSublabel?: string | null, emailSublabel?: string | null, serviceAreaLabel?: string | null, serviceAreaValue?: string | null, areaSublabel?: string | null, emergencyLabel?: string | null, emergencyValue?: string | null, emergencySublabel?: string | null } | { __typename: 'PageBlocksContactForm', heading?: string | null } | { __typename: 'PageBlocksCtaBanner', heading?: string | null, subtext?: string | null, trustItems?: Array<string | null> | null, primaryCta?: { __typename: 'PageBlocksCtaBannerPrimaryCta', label?: string | null, href?: string | null } | null, secondaryCta?: { __typename: 'PageBlocksCtaBannerSecondaryCta', label?: string | null, href?: string | null } | null } | { __typename: 'PageBlocksGlassComparison', eyebrow?: string | null, heading?: string | null, subtext?: string | null, secondStoreySurcharge?: number | null, quieterLabel?: string | null, lessHeatLabel?: string | null, getMyPriceLabel?: string | null, selectedLabel?: string | null, specLinkLabel?: string | null, pressHint?: string | null, eastWestBold?: string | null, eastWestBody?: string | null, comparisonNote?: string | null, step1Label?: string | null, step1Heading?: string | null, measureInstruction?: string | null, measureNote?: string | null, addWindowLabel?: string | null, changeLabel?: string | null, step2Label?: string | null, yourQuoteLabel?: string | null, noMeasurementsHint?: string | null, accuracyNote?: string | null, measurementOffNote?: string | null, budgetPrompt?: string | null, sendQuoteLabel?: string | null, dialogTitle?: string | null, dialogDescription?: string | null, modalQuoteSummaryLabel?: string | null, modalSubmitLabel?: string | null, modalSendingLabel?: string | null, modalErrorMessage?: string | null, successEyebrow?: string | null, successTitle?: string | null, successBody?: string | null, startNewQuoteLabel?: string | null } | { __typename: 'PageBlocksGlassTechSpecs', eyebrow?: string | null, heading?: string | null, description?: string | null } | { __typename: 'PageBlocksAdaptorDisclosure', heading?: string | null, mobileSubtitle?: string | null, body1?: string | null, body2?: string | null } | { __typename: 'PageBlocksFreeAdvice', eyebrow?: string | null, headingLine1?: string | null, headingLine2?: string | null, body?: string | null, buttonLabel?: string | null } | { __typename: 'PageBlocksWhatElseStrip', eyebrow?: string | null, heading?: string | null, cta?: { __typename: 'PageBlocksWhatElseStripCta', label?: string | null, href?: string | null } | null, services?: Array<{ __typename: 'PageBlocksWhatElseStripServices', label?: string | null, href?: string | null } | null> | null } | { __typename: 'PageBlocksEmergencyStrip', boldText?: string | null, text?: string | null, cta?: { __typename: 'PageBlocksEmergencyStripCta', label?: string | null, href?: string | null } | null } | { __typename: 'PageBlocksOwnerBio', eyebrow?: string | null, name?: string | null, role?: string | null, imageSrc?: string | null, imageAlt?: string | null, paragraphs?: Array<string | null> | null, quote?: string | null, cta?: { __typename: 'PageBlocksOwnerBioCta', label?: string | null, href?: string | null } | null } | null> | null } };
+export type PageQuery = { page: { __typename: 'Page', id: string, galleryBlurb: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, blocks: Array<
+      | { __typename: 'PageBlocksHero', variant: string | null, badge: string | null, headlineWhite: string | null, headlineYellow: string | null, subtext: string | null, imageSrc: string | null, imageAlt: string | null, showWarrantyBadge: boolean | null, adaptorCaption: string | null, accentWord: string | null, trustItems: Array<string | null> | null, primaryCta: { __typename: 'PageBlocksHeroPrimaryCta', label: string | null, href: string | null } | null, secondaryCta: { __typename: 'PageBlocksHeroSecondaryCta', label: string | null, href: string | null } | null }
+      | { __typename: 'PageBlocksTrustBar', items: Array<{ __typename: 'PageBlocksTrustBarItems', iconKey: string | null, label: string | null } | null> | null }
+      | { __typename: 'PageBlocksWhyRetrofit', eyebrow: string | null, heading1: string | null, heading2: string | null, items: Array<{ __typename: 'PageBlocksWhyRetrofitItems', iconKey: string | null, headline: string | null, sub: string | null } | null> | null }
+      | { __typename: 'PageBlocksProcessSteps', heading: string | null, subheading: string | null, cta: { __typename: 'PageBlocksProcessStepsCta', label: string | null, href: string | null } | null, steps: Array<{ __typename: 'PageBlocksProcessStepsSteps', title: string | null, body: string | null, callout: string | null, imageSrc: string | null, imageAlt: string | null } | null> | null }
+      | { __typename: 'PageBlocksEstimateCta', headline: string | null, subtext: string | null, caption: string | null, cta: { __typename: 'PageBlocksEstimateCtaCta', label: string | null, href: string | null } | null }
+      | { __typename: 'PageBlocksFaq', heading: string | null, subheading: string | null, faqs: Array<{ __typename: 'PageBlocksFaqFaqs', q: string | null, a: string | null } | null> | null }
+      | { __typename: 'PageBlocksServiceSection', id: string | null, eyebrow: string | null, heading: string | null, bodyText: string | null, bullets: Array<string | null> | null, variant: string | null, imageSrc: string | null, imageAlt: string | null, primaryCta: { __typename: 'PageBlocksServiceSectionPrimaryCta', label: string | null, href: string | null } | null, secondaryCta: { __typename: 'PageBlocksServiceSectionSecondaryCta', label: string | null, href: string | null } | null }
+      | { __typename: 'PageBlocksStoryWithStats', eyebrow: string | null, paragraphs: Array<string | null> | null, quote: string | null, stats: Array<{ __typename: 'PageBlocksStoryWithStatsStats', value: string | null, label: string | null } | null> | null }
+      | { __typename: 'PageBlocksWarrantyCoverage', coveredEyebrow: string | null, coveredHeading: string | null, notCoveredEyebrow: string | null, notCoveredHeading: string | null, claimEyebrow: string | null, claimSteps: Array<string | null> | null, coveredItems: Array<{ __typename: 'PageBlocksWarrantyCoverageCoveredItems', item: string | null, detail: string | null } | null> | null, notCoveredItems: Array<{ __typename: 'PageBlocksWarrantyCoverageNotCoveredItems', item: string | null, detail: string | null } | null> | null }
+      | { __typename: 'PageBlocksContactCards', phoneSublabel: string | null, emailSublabel: string | null, serviceAreaLabel: string | null, serviceAreaValue: string | null, areaSublabel: string | null, emergencyLabel: string | null, emergencyValue: string | null, emergencySublabel: string | null }
+      | { __typename: 'PageBlocksContactForm', heading: string | null }
+      | { __typename: 'PageBlocksCtaBanner', heading: string | null, subtext: string | null, trustItems: Array<string | null> | null, primaryCta: { __typename: 'PageBlocksCtaBannerPrimaryCta', label: string | null, href: string | null } | null, secondaryCta: { __typename: 'PageBlocksCtaBannerSecondaryCta', label: string | null, href: string | null } | null }
+      | { __typename: 'PageBlocksGlassComparison', eyebrow: string | null, heading: string | null, subtext: string | null, secondStoreySurcharge: number | null, quieterLabel: string | null, lessHeatLabel: string | null, getMyPriceLabel: string | null, selectedLabel: string | null, specLinkLabel: string | null, pressHint: string | null, eastWestBold: string | null, eastWestBody: string | null, comparisonNote: string | null, step1Label: string | null, step1Heading: string | null, measureInstruction: string | null, measureNote: string | null, addWindowLabel: string | null, changeLabel: string | null, step2Label: string | null, yourQuoteLabel: string | null, noMeasurementsHint: string | null, accuracyNote: string | null, measurementOffNote: string | null, budgetPrompt: string | null, sendQuoteLabel: string | null, dialogTitle: string | null, dialogDescription: string | null, modalQuoteSummaryLabel: string | null, modalSubmitLabel: string | null, modalSendingLabel: string | null, modalErrorMessage: string | null, successEyebrow: string | null, successTitle: string | null, successBody: string | null, startNewQuoteLabel: string | null }
+      | { __typename: 'PageBlocksGlassTechSpecs', eyebrow: string | null, heading: string | null, description: string | null }
+      | { __typename: 'PageBlocksAdaptorDisclosure', heading: string | null, mobileSubtitle: string | null, body1: string | null, body2: string | null }
+      | { __typename: 'PageBlocksFreeAdvice', eyebrow: string | null, headingLine1: string | null, headingLine2: string | null, body: string | null, buttonLabel: string | null }
+      | { __typename: 'PageBlocksWhatElseStrip', eyebrow: string | null, heading: string | null, cta: { __typename: 'PageBlocksWhatElseStripCta', label: string | null, href: string | null } | null, services: Array<{ __typename: 'PageBlocksWhatElseStripServices', label: string | null, href: string | null } | null> | null }
+      | { __typename: 'PageBlocksEmergencyStrip', boldText: string | null, text: string | null, cta: { __typename: 'PageBlocksEmergencyStripCta', label: string | null, href: string | null } | null }
+      | { __typename: 'PageBlocksOwnerBio', eyebrow: string | null, name: string | null, role: string | null, imageSrc: string | null, imageAlt: string | null, paragraphs: Array<string | null> | null, quote: string | null, cta: { __typename: 'PageBlocksOwnerBioCta', label: string | null, href: string | null } | null }
+     | null> | null } };
 
 export type PageConnectionQueryVariables = Exact<{
-  before?: InputMaybe<Scalars['String']['input']>;
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Float']['input']>;
-  last?: InputMaybe<Scalars['Float']['input']>;
-  sort?: InputMaybe<Scalars['String']['input']>;
-  filter?: InputMaybe<PageFilter>;
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: PageFilter | null | undefined;
 }>;
 
 
-export type PageConnectionQuery = { __typename?: 'Query', pageConnection: { __typename?: 'PageConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'PageConnectionEdges', cursor: string, node?: { __typename: 'Page', id: string, galleryBlurb?: string | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, blocks?: Array<{ __typename: 'PageBlocksHero', variant?: string | null, badge?: string | null, headlineWhite?: string | null, headlineYellow?: string | null, subtext?: string | null, imageSrc?: string | null, imageAlt?: string | null, showWarrantyBadge?: boolean | null, adaptorCaption?: string | null, accentWord?: string | null, trustItems?: Array<string | null> | null, primaryCta?: { __typename: 'PageBlocksHeroPrimaryCta', label?: string | null, href?: string | null } | null, secondaryCta?: { __typename: 'PageBlocksHeroSecondaryCta', label?: string | null, href?: string | null } | null } | { __typename: 'PageBlocksTrustBar', items?: Array<{ __typename: 'PageBlocksTrustBarItems', iconKey?: string | null, label?: string | null } | null> | null } | { __typename: 'PageBlocksWhyRetrofit', eyebrow?: string | null, heading1?: string | null, heading2?: string | null, items?: Array<{ __typename: 'PageBlocksWhyRetrofitItems', iconKey?: string | null, headline?: string | null, sub?: string | null } | null> | null } | { __typename: 'PageBlocksProcessSteps', heading?: string | null, subheading?: string | null, cta?: { __typename: 'PageBlocksProcessStepsCta', label?: string | null, href?: string | null } | null, steps?: Array<{ __typename: 'PageBlocksProcessStepsSteps', title?: string | null, body?: string | null, callout?: string | null, imageSrc?: string | null, imageAlt?: string | null } | null> | null } | { __typename: 'PageBlocksEstimateCta', headline?: string | null, subtext?: string | null, caption?: string | null, cta?: { __typename: 'PageBlocksEstimateCtaCta', label?: string | null, href?: string | null } | null } | { __typename: 'PageBlocksFaq', heading?: string | null, subheading?: string | null, faqs?: Array<{ __typename: 'PageBlocksFaqFaqs', q?: string | null, a?: string | null } | null> | null } | { __typename: 'PageBlocksServiceSection', id?: string | null, eyebrow?: string | null, heading?: string | null, bodyText?: string | null, bullets?: Array<string | null> | null, variant?: string | null, imageSrc?: string | null, imageAlt?: string | null, primaryCta?: { __typename: 'PageBlocksServiceSectionPrimaryCta', label?: string | null, href?: string | null } | null, secondaryCta?: { __typename: 'PageBlocksServiceSectionSecondaryCta', label?: string | null, href?: string | null } | null } | { __typename: 'PageBlocksStoryWithStats', eyebrow?: string | null, paragraphs?: Array<string | null> | null, quote?: string | null, stats?: Array<{ __typename: 'PageBlocksStoryWithStatsStats', value?: string | null, label?: string | null } | null> | null } | { __typename: 'PageBlocksWarrantyCoverage', coveredEyebrow?: string | null, coveredHeading?: string | null, notCoveredEyebrow?: string | null, notCoveredHeading?: string | null, claimEyebrow?: string | null, claimSteps?: Array<string | null> | null, coveredItems?: Array<{ __typename: 'PageBlocksWarrantyCoverageCoveredItems', item?: string | null, detail?: string | null } | null> | null, notCoveredItems?: Array<{ __typename: 'PageBlocksWarrantyCoverageNotCoveredItems', item?: string | null, detail?: string | null } | null> | null } | { __typename: 'PageBlocksContactCards', phoneSublabel?: string | null, emailSublabel?: string | null, serviceAreaLabel?: string | null, serviceAreaValue?: string | null, areaSublabel?: string | null, emergencyLabel?: string | null, emergencyValue?: string | null, emergencySublabel?: string | null } | { __typename: 'PageBlocksContactForm', heading?: string | null } | { __typename: 'PageBlocksCtaBanner', heading?: string | null, subtext?: string | null, trustItems?: Array<string | null> | null, primaryCta?: { __typename: 'PageBlocksCtaBannerPrimaryCta', label?: string | null, href?: string | null } | null, secondaryCta?: { __typename: 'PageBlocksCtaBannerSecondaryCta', label?: string | null, href?: string | null } | null } | { __typename: 'PageBlocksGlassComparison', eyebrow?: string | null, heading?: string | null, subtext?: string | null, secondStoreySurcharge?: number | null, quieterLabel?: string | null, lessHeatLabel?: string | null, getMyPriceLabel?: string | null, selectedLabel?: string | null, specLinkLabel?: string | null, pressHint?: string | null, eastWestBold?: string | null, eastWestBody?: string | null, comparisonNote?: string | null, step1Label?: string | null, step1Heading?: string | null, measureInstruction?: string | null, measureNote?: string | null, addWindowLabel?: string | null, changeLabel?: string | null, step2Label?: string | null, yourQuoteLabel?: string | null, noMeasurementsHint?: string | null, accuracyNote?: string | null, measurementOffNote?: string | null, budgetPrompt?: string | null, sendQuoteLabel?: string | null, dialogTitle?: string | null, dialogDescription?: string | null, modalQuoteSummaryLabel?: string | null, modalSubmitLabel?: string | null, modalSendingLabel?: string | null, modalErrorMessage?: string | null, successEyebrow?: string | null, successTitle?: string | null, successBody?: string | null, startNewQuoteLabel?: string | null } | { __typename: 'PageBlocksGlassTechSpecs', eyebrow?: string | null, heading?: string | null, description?: string | null } | { __typename: 'PageBlocksAdaptorDisclosure', heading?: string | null, mobileSubtitle?: string | null, body1?: string | null, body2?: string | null } | { __typename: 'PageBlocksFreeAdvice', eyebrow?: string | null, headingLine1?: string | null, headingLine2?: string | null, body?: string | null, buttonLabel?: string | null } | { __typename: 'PageBlocksWhatElseStrip', eyebrow?: string | null, heading?: string | null, cta?: { __typename: 'PageBlocksWhatElseStripCta', label?: string | null, href?: string | null } | null, services?: Array<{ __typename: 'PageBlocksWhatElseStripServices', label?: string | null, href?: string | null } | null> | null } | { __typename: 'PageBlocksEmergencyStrip', boldText?: string | null, text?: string | null, cta?: { __typename: 'PageBlocksEmergencyStripCta', label?: string | null, href?: string | null } | null } | { __typename: 'PageBlocksOwnerBio', eyebrow?: string | null, name?: string | null, role?: string | null, imageSrc?: string | null, imageAlt?: string | null, paragraphs?: Array<string | null> | null, quote?: string | null, cta?: { __typename: 'PageBlocksOwnerBioCta', label?: string | null, href?: string | null } | null } | null> | null } | null } | null> | null } };
+export type PageConnectionQuery = { pageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Page', id: string, galleryBlurb: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, blocks: Array<
+          | { __typename: 'PageBlocksHero', variant: string | null, badge: string | null, headlineWhite: string | null, headlineYellow: string | null, subtext: string | null, imageSrc: string | null, imageAlt: string | null, showWarrantyBadge: boolean | null, adaptorCaption: string | null, accentWord: string | null, trustItems: Array<string | null> | null, primaryCta: { __typename: 'PageBlocksHeroPrimaryCta', label: string | null, href: string | null } | null, secondaryCta: { __typename: 'PageBlocksHeroSecondaryCta', label: string | null, href: string | null } | null }
+          | { __typename: 'PageBlocksTrustBar', items: Array<{ __typename: 'PageBlocksTrustBarItems', iconKey: string | null, label: string | null } | null> | null }
+          | { __typename: 'PageBlocksWhyRetrofit', eyebrow: string | null, heading1: string | null, heading2: string | null, items: Array<{ __typename: 'PageBlocksWhyRetrofitItems', iconKey: string | null, headline: string | null, sub: string | null } | null> | null }
+          | { __typename: 'PageBlocksProcessSteps', heading: string | null, subheading: string | null, cta: { __typename: 'PageBlocksProcessStepsCta', label: string | null, href: string | null } | null, steps: Array<{ __typename: 'PageBlocksProcessStepsSteps', title: string | null, body: string | null, callout: string | null, imageSrc: string | null, imageAlt: string | null } | null> | null }
+          | { __typename: 'PageBlocksEstimateCta', headline: string | null, subtext: string | null, caption: string | null, cta: { __typename: 'PageBlocksEstimateCtaCta', label: string | null, href: string | null } | null }
+          | { __typename: 'PageBlocksFaq', heading: string | null, subheading: string | null, faqs: Array<{ __typename: 'PageBlocksFaqFaqs', q: string | null, a: string | null } | null> | null }
+          | { __typename: 'PageBlocksServiceSection', id: string | null, eyebrow: string | null, heading: string | null, bodyText: string | null, bullets: Array<string | null> | null, variant: string | null, imageSrc: string | null, imageAlt: string | null, primaryCta: { __typename: 'PageBlocksServiceSectionPrimaryCta', label: string | null, href: string | null } | null, secondaryCta: { __typename: 'PageBlocksServiceSectionSecondaryCta', label: string | null, href: string | null } | null }
+          | { __typename: 'PageBlocksStoryWithStats', eyebrow: string | null, paragraphs: Array<string | null> | null, quote: string | null, stats: Array<{ __typename: 'PageBlocksStoryWithStatsStats', value: string | null, label: string | null } | null> | null }
+          | { __typename: 'PageBlocksWarrantyCoverage', coveredEyebrow: string | null, coveredHeading: string | null, notCoveredEyebrow: string | null, notCoveredHeading: string | null, claimEyebrow: string | null, claimSteps: Array<string | null> | null, coveredItems: Array<{ __typename: 'PageBlocksWarrantyCoverageCoveredItems', item: string | null, detail: string | null } | null> | null, notCoveredItems: Array<{ __typename: 'PageBlocksWarrantyCoverageNotCoveredItems', item: string | null, detail: string | null } | null> | null }
+          | { __typename: 'PageBlocksContactCards', phoneSublabel: string | null, emailSublabel: string | null, serviceAreaLabel: string | null, serviceAreaValue: string | null, areaSublabel: string | null, emergencyLabel: string | null, emergencyValue: string | null, emergencySublabel: string | null }
+          | { __typename: 'PageBlocksContactForm', heading: string | null }
+          | { __typename: 'PageBlocksCtaBanner', heading: string | null, subtext: string | null, trustItems: Array<string | null> | null, primaryCta: { __typename: 'PageBlocksCtaBannerPrimaryCta', label: string | null, href: string | null } | null, secondaryCta: { __typename: 'PageBlocksCtaBannerSecondaryCta', label: string | null, href: string | null } | null }
+          | { __typename: 'PageBlocksGlassComparison', eyebrow: string | null, heading: string | null, subtext: string | null, secondStoreySurcharge: number | null, quieterLabel: string | null, lessHeatLabel: string | null, getMyPriceLabel: string | null, selectedLabel: string | null, specLinkLabel: string | null, pressHint: string | null, eastWestBold: string | null, eastWestBody: string | null, comparisonNote: string | null, step1Label: string | null, step1Heading: string | null, measureInstruction: string | null, measureNote: string | null, addWindowLabel: string | null, changeLabel: string | null, step2Label: string | null, yourQuoteLabel: string | null, noMeasurementsHint: string | null, accuracyNote: string | null, measurementOffNote: string | null, budgetPrompt: string | null, sendQuoteLabel: string | null, dialogTitle: string | null, dialogDescription: string | null, modalQuoteSummaryLabel: string | null, modalSubmitLabel: string | null, modalSendingLabel: string | null, modalErrorMessage: string | null, successEyebrow: string | null, successTitle: string | null, successBody: string | null, startNewQuoteLabel: string | null }
+          | { __typename: 'PageBlocksGlassTechSpecs', eyebrow: string | null, heading: string | null, description: string | null }
+          | { __typename: 'PageBlocksAdaptorDisclosure', heading: string | null, mobileSubtitle: string | null, body1: string | null, body2: string | null }
+          | { __typename: 'PageBlocksFreeAdvice', eyebrow: string | null, headingLine1: string | null, headingLine2: string | null, body: string | null, buttonLabel: string | null }
+          | { __typename: 'PageBlocksWhatElseStrip', eyebrow: string | null, heading: string | null, cta: { __typename: 'PageBlocksWhatElseStripCta', label: string | null, href: string | null } | null, services: Array<{ __typename: 'PageBlocksWhatElseStripServices', label: string | null, href: string | null } | null> | null }
+          | { __typename: 'PageBlocksEmergencyStrip', boldText: string | null, text: string | null, cta: { __typename: 'PageBlocksEmergencyStripCta', label: string | null, href: string | null } | null }
+          | { __typename: 'PageBlocksOwnerBio', eyebrow: string | null, name: string | null, role: string | null, imageSrc: string | null, imageAlt: string | null, paragraphs: Array<string | null> | null, quote: string | null, cta: { __typename: 'PageBlocksOwnerBioCta', label: string | null, href: string | null } | null }
+         | null> | null } | null } | null> | null } };
 
 export type GalleryQueryVariables = Exact<{
-  relativePath: Scalars['String']['input'];
+  relativePath: string;
 }>;
 
 
-export type GalleryQuery = { __typename?: 'Query', gallery: { __typename: 'Gallery', id: string, src?: string | null, alt?: string | null, category?: string | null, caption?: string | null, order?: number | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
+export type GalleryQuery = { gallery: { __typename: 'Gallery', id: string, src: string | null, alt: string | null, category: string | null, caption: string | null, order: number | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
 
 export type GalleryConnectionQueryVariables = Exact<{
-  before?: InputMaybe<Scalars['String']['input']>;
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Float']['input']>;
-  last?: InputMaybe<Scalars['Float']['input']>;
-  sort?: InputMaybe<Scalars['String']['input']>;
-  filter?: InputMaybe<GalleryFilter>;
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: GalleryFilter | null | undefined;
 }>;
 
 
-export type GalleryConnectionQuery = { __typename?: 'Query', galleryConnection: { __typename?: 'GalleryConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'GalleryConnectionEdges', cursor: string, node?: { __typename: 'Gallery', id: string, src?: string | null, alt?: string | null, category?: string | null, caption?: string | null, order?: number | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
+export type GalleryConnectionQuery = { galleryConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Gallery', id: string, src: string | null, alt: string | null, category: string | null, caption: string | null, order: number | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
 
 export type PricingOptionQueryVariables = Exact<{
-  relativePath: Scalars['String']['input'];
+  relativePath: string;
 }>;
 
 
-export type PricingOptionQuery = { __typename?: 'Query', pricingOption: { __typename: 'PricingOption', id: string, optionKey?: string | null, label?: string | null, sublabel?: string | null, spec?: string | null, pricePerSqm?: number | null, heatPct?: number | null, noisePct?: number | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, tech?: { __typename: 'PricingOptionTech', composition?: Array<string | null> | null, spacerMm?: number | null, lowE?: boolean | null, acousticPVB?: boolean | null, tinted?: boolean | null, bestFor?: string | null, rwRating?: string | null, notes?: string | null } | null } };
+export type PricingOptionQuery = { pricingOption: { __typename: 'PricingOption', id: string, optionKey: string | null, label: string | null, sublabel: string | null, spec: string | null, pricePerSqm: number | null, heatPct: number | null, noisePct: number | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, tech: { __typename: 'PricingOptionTech', composition: Array<string | null> | null, spacerMm: number | null, lowE: boolean | null, acousticPVB: boolean | null, tinted: boolean | null, bestFor: string | null, rwRating: string | null, notes: string | null } | null } };
 
 export type PricingOptionConnectionQueryVariables = Exact<{
-  before?: InputMaybe<Scalars['String']['input']>;
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Float']['input']>;
-  last?: InputMaybe<Scalars['Float']['input']>;
-  sort?: InputMaybe<Scalars['String']['input']>;
-  filter?: InputMaybe<PricingOptionFilter>;
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: PricingOptionFilter | null | undefined;
 }>;
 
 
-export type PricingOptionConnectionQuery = { __typename?: 'Query', pricingOptionConnection: { __typename?: 'PricingOptionConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'PricingOptionConnectionEdges', cursor: string, node?: { __typename: 'PricingOption', id: string, optionKey?: string | null, label?: string | null, sublabel?: string | null, spec?: string | null, pricePerSqm?: number | null, heatPct?: number | null, noisePct?: number | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, tech?: { __typename: 'PricingOptionTech', composition?: Array<string | null> | null, spacerMm?: number | null, lowE?: boolean | null, acousticPVB?: boolean | null, tinted?: boolean | null, bestFor?: string | null, rwRating?: string | null, notes?: string | null } | null } | null } | null> | null } };
+export type PricingOptionConnectionQuery = { pricingOptionConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'PricingOption', id: string, optionKey: string | null, label: string | null, sublabel: string | null, spec: string | null, pricePerSqm: number | null, heatPct: number | null, noisePct: number | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, tech: { __typename: 'PricingOptionTech', composition: Array<string | null> | null, spacerMm: number | null, lowE: boolean | null, acousticPVB: boolean | null, tinted: boolean | null, bestFor: string | null, rwRating: string | null, notes: string | null } | null } | null } | null> | null } };
 
 export const SettingsPartsFragmentDoc = gql`
     fragment SettingsParts on Settings {
@@ -2487,7 +3004,7 @@ export const ExperimentalGetTinaClient = () =>
   getSdk(
     generateRequester(
       createClient({
-        url: "https://content.tinajs.io/2.3/content/34e25a60-9430-43d9-bbb5-67ac6a1ddc46/github/main",
+        url: "https://content.tinajs.io/4.1/content/34e25a60-9430-43d9-bbb5-67ac6a1ddc46/github/main",
         queries,
       })
     )
@@ -2499,5 +3016,7 @@ export const queries = (
   const requester = generateRequester(client)
   return getSdk(requester)
 }
+
+export type { Exact };
 
   
