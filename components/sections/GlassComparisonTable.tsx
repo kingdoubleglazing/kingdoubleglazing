@@ -2,7 +2,7 @@
 
 import { useState, useActionState, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { calculateQuote, type OptionKey, type WindowRow } from '@/data/pricing'
+import { calculateQuote, ratePerSqm, ACOUSTIC_UPGRADE_PCT, type OptionKey, type WindowRow } from '@/data/pricing'
 import { submitQuote, type QuoteState } from '@/app/(site)/actions/quote'
 import type { PricingOption } from '@/lib/types'
 import {
@@ -106,6 +106,7 @@ export function GlassComparisonTable({ options, secondStoreySurcharge, tinaSelf,
   const searchParams = useSearchParams()
   const [selectedOption, setSelectedOption] = useState<OptionKey | null>(options[0]?.optionKey ?? null)
   const [rows, setRows] = useState<RowDraft[]>([{ ...BLANK_ROW }])
+  const [acoustic, setAcoustic] = useState(false)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [quoteState, quoteAction, quotePending] = useActionState(
     submitQuote,
@@ -140,13 +141,17 @@ export function GlassComparisonTable({ options, secondStoreySurcharge, tinaSelf,
   function reset() {
     setSelectedOption(options[0]?.optionKey ?? null)
     setRows([{ ...BLANK_ROW }])
+    setAcoustic(false)
     router.replace('?', { scroll: false })
   }
 
   const validRows = rows.map(parseRow).filter(Boolean) as WindowRow[]
   const selectedOpt = selectedOption ? optionsMap[selectedOption] : null
+  const canUpgradeAcoustic = !!selectedOpt && !selectedOpt.tech?.acousticPVB
+  const acousticOn = acoustic && canUpgradeAcoustic
+  const rate = selectedOpt ? ratePerSqm(selectedOpt.pricePerSqm, acousticOn) : 0
   const rawTotal =
-    selectedOpt && validRows.length > 0 ? calculateQuote(selectedOpt.pricePerSqm, validRows, secondStoreySurcharge) : null
+    selectedOpt && validRows.length > 0 ? calculateQuote(rate, validRows, secondStoreySurcharge) : null
   const total = rawTotal ? Math.round(rawTotal / 10) * 10 : null
   const totalWindows = validRows.reduce((s, r) => s + r.quantity, 0)
   const totalSqm = validRows.reduce((s, r) => s + (r.heightMm / 1000) * (r.widthMm / 1000) * r.quantity, 0)
@@ -258,6 +263,30 @@ export function GlassComparisonTable({ options, secondStoreySurcharge, tinaSelf,
                 )
               })}
             </div>
+
+            {selectedOpt && (
+              canUpgradeAcoustic ? (
+                <label className="mt-3 flex items-start gap-2.5 cursor-pointer bg-surface border border-surface-container-high px-3 py-3 sm:px-4">
+                  <input
+                    type="checkbox"
+                    checked={acoustic}
+                    onChange={e => setAcoustic(e.target.checked)}
+                    className="mt-0.5 w-5 h-5 accent-yellow-400 shrink-0"
+                  />
+                  <span className="font-sans text-sm text-on-surface/80 leading-snug">
+                    <span className="block font-semibold text-on-surface">
+                      Add acoustic PVB laminate (+{ACOUSTIC_UPGRADE_PCT}%)
+                    </span>
+                    Swaps in acoustic laminated glass to cut more traffic and tram noise.
+                    {' '}${ratePerSqm(selectedOpt.pricePerSqm, true)}/m² instead of ${selectedOpt.pricePerSqm}/m².
+                  </span>
+                </label>
+              ) : (
+                <p className="mt-3 font-sans text-sm text-on-surface/60">
+                  Option {selectedOpt.optionKey} already includes acoustic PVB laminate.
+                </p>
+              )
+            )}
           </fieldset>
 
           {/* 2 — Your windows */}
@@ -314,13 +343,13 @@ export function GlassComparisonTable({ options, secondStoreySurcharge, tinaSelf,
                     const sqm = (r.heightMm / 1000) * (r.widthMm / 1000)
                     const opt = optionsMap[selectedOption]
                     const rowCost =
-                      sqm * opt.pricePerSqm * r.quantity +
+                      sqm * rate * r.quantity +
                       (r.secondStorey ? secondStoreySurcharge * r.quantity : 0)
                     return (
                       <div key={i} className="flex justify-between gap-4 font-sans text-sm text-on-surface/70">
                         <span>
                           {r.heightMm}×{r.widthMm}mm · qty {r.quantity}
-                          {r.secondStorey ? ' · 2nd floor' : ''} · ${opt.pricePerSqm}/m²
+                          {r.secondStorey ? ' · 2nd floor' : ''} · ${rate}/m²
                         </span>
                         <span className="shrink-0">${Math.round(rowCost).toLocaleString()}</span>
                       </div>
@@ -330,7 +359,7 @@ export function GlassComparisonTable({ options, secondStoreySurcharge, tinaSelf,
                   <div className="flex justify-between gap-4 font-sans text-sm font-semibold text-on-surface border-t border-surface-container-high pt-2 mt-2">
                     <span>Total area: {totalSqm.toFixed(2)} m²</span>
                     <span className="shrink-0">
-                      {optionsMap[selectedOption].label} · ${optionsMap[selectedOption].pricePerSqm}/m²
+                      {optionsMap[selectedOption].label}{acousticOn ? ' + acoustic' : ''} · ${rate}/m²
                     </span>
                   </div>
                 </div>
@@ -351,6 +380,7 @@ export function GlassComparisonTable({ options, secondStoreySurcharge, tinaSelf,
                   {optionsMap[selectedOption].spec && (
                     <p className="font-sans text-sm text-on-surface/60 mt-2">
                       Glass make-up: {optionsMap[selectedOption].spec}
+                      {acousticOn ? ', upgraded to acoustic PVB laminate' : ''}
                     </p>
                   )}
                 </div>
@@ -419,6 +449,7 @@ export function GlassComparisonTable({ options, secondStoreySurcharge, tinaSelf,
               <input type="hidden" name="windows" value={JSON.stringify(validRows)} />
               <input type="hidden" name="total" value={total ?? ''} />
               <input type="hidden" name="windowCount" value={totalWindows} />
+              <input type="hidden" name="acoustic" value={acousticOn ? '1' : ''} />
 
               <div className="px-6 pt-8 pb-6">
                 <DialogHeader className="mb-6">
@@ -440,7 +471,7 @@ export function GlassComparisonTable({ options, secondStoreySurcharge, tinaSelf,
                       ${total.toLocaleString()}
                     </p>
                     <p className="font-sans text-xs text-on-surface/60 mt-1">
-                      {optionsMap[selectedOption].label} · {totalWindows} window{totalWindows !== 1 ? 's' : ''} · {totalSqm.toFixed(2)} m²
+                      {optionsMap[selectedOption].label}{acousticOn ? ' + acoustic PVB' : ''} · {totalWindows} window{totalWindows !== 1 ? 's' : ''} · {totalSqm.toFixed(2)} m²
                     </p>
                   </div>
                 )}

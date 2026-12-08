@@ -4,7 +4,7 @@ import { eq } from 'drizzle-orm'
 import { randomUUID } from 'crypto'
 import { getDb } from '@/db'
 import { quotes } from '@/db/schema'
-import { calculateQuote, type OptionKey, type WindowRow } from '@/data/pricing'
+import { calculateQuote, ratePerSqm, ACOUSTIC_UPGRADE_PCT, type WindowRow } from '@/data/pricing'
 import { sendQuoteNotification, sendQuoteConfirmation } from '@/lib/email'
 import { getPricingOptions } from '@/lib/content'
 import type { PricingOption } from '@/lib/types'
@@ -25,6 +25,7 @@ const schema = z.object({
   windows:     z.string().transform(s => JSON.parse(s)).pipe(z.array(windowRowSchema)),
   total:       z.coerce.number().min(0),
   windowCount: z.coerce.number().min(1),
+  acoustic:    z.string().optional(),
 })
 
 export type QuoteState =
@@ -44,15 +45,19 @@ export async function submitQuote(
   }
 
   try {
-    const { name, email, phone, suburb, option, windows, total, windowCount } = parsed.data
+    const { name, email, phone, suburb, option, windows, total, windowCount, acoustic } = parsed.data
 
     // Fetch pricing option from content files to validate and get display data
     const allOptions = await getPricingOptions()
     const opt = allOptions.find((o: PricingOption) => o.optionKey === option)
     if (!opt) return { status: 'error', message: 'Invalid option selected.' }
 
-    // Revalidate total server-side using Sanity pricePerSqm
-    const serverTotal = Math.round(calculateQuote(opt.pricePerSqm, windows as WindowRow[]) / 10) * 10
+    // Acoustic upgrade only applies to glass that doesn't already have acoustic PVB
+    const acousticUpgrade = acoustic === '1' && !opt.tech?.acousticPVB
+    const rate = ratePerSqm(opt.pricePerSqm, acousticUpgrade)
+
+    // Revalidate total server-side using the content pricePerSqm
+    const serverTotal = Math.round(calculateQuote(rate, windows as WindowRow[]) / 10) * 10
     if (Math.abs(serverTotal - total) > total * 0.05) {
       return { status: 'error', message: 'Quote total mismatch — please recalculate and try again.' }
     }
@@ -78,9 +83,11 @@ export async function submitQuote(
       phone,
       suburb,
       glassOption:    option,
-      glassLabel:     opt.label,
+      glassLabel:     acousticUpgrade ? `${opt.label} + acoustic PVB` : opt.label,
       glassSubLabel:  opt.sublabel,
-      glassSpec:      opt.spec,
+      glassSpec:      acousticUpgrade
+        ? `${opt.spec} · upgraded to acoustic PVB laminate (+${ACOUSTIC_UPGRADE_PCT}%, $${rate}/m²)`
+        : opt.spec,
       noisePct:       opt.noisePct,
       heatPct:        opt.heatPct,
       windows:        windows as WindowRow[],
