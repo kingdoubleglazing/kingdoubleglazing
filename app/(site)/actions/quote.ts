@@ -4,7 +4,7 @@ import { eq } from 'drizzle-orm'
 import { randomUUID } from 'crypto'
 import { getDb } from '@/db'
 import { quotes } from '@/db/schema'
-import { calculateQuote, ratePerSqm, ACOUSTIC_UPGRADE_PCT, type WindowRow } from '@/data/pricing'
+import { calculateQuote, rateRange, ACOUSTIC_UPGRADE_PCT_LOW, ACOUSTIC_UPGRADE_PCT_HIGH, type WindowRow } from '@/data/pricing'
 import { sendQuoteNotification, sendQuoteConfirmation } from '@/lib/email'
 import { getPricingOptions } from '@/lib/content'
 import type { PricingOption } from '@/lib/types'
@@ -54,10 +54,11 @@ export async function submitQuote(
 
     // Acoustic upgrade only applies to glass that doesn't already have acoustic PVB
     const acousticUpgrade = acoustic === '1' && !opt.tech?.acousticPVB
-    const rate = ratePerSqm(opt.pricePerSqm, acousticUpgrade)
+    const [rate, rateHigh] = rateRange(opt.pricePerSqm, acousticUpgrade)
 
-    // Revalidate total server-side using the content pricePerSqm
+    // Revalidate total server-side using the content pricePerSqm (low end when it's a range)
     const serverTotal = Math.round(calculateQuote(rate, windows as WindowRow[]) / 10) * 10
+    const serverTotalHigh = Math.round(calculateQuote(rateHigh, windows as WindowRow[]) / 10) * 10
     if (Math.abs(serverTotal - total) > total * 0.05) {
       return { status: 'error', message: 'Quote total mismatch — please recalculate and try again.' }
     }
@@ -72,7 +73,7 @@ export async function submitQuote(
       windowCount,
       glassType:   acousticUpgrade ? `${option} + acoustic PVB` : option,
       estimateLow: serverTotal,
-      estimateHigh: serverTotal,
+      estimateHigh: serverTotalHigh,
       confirmToken,
       status: 'pending',
     }).returning()
@@ -86,13 +87,14 @@ export async function submitQuote(
       glassLabel:     acousticUpgrade ? `${opt.label} + acoustic PVB` : opt.label,
       glassSubLabel:  opt.sublabel,
       glassSpec:      acousticUpgrade
-        ? `${opt.spec} · upgraded to acoustic PVB laminate (+${ACOUSTIC_UPGRADE_PCT}%, $${rate}/m²)`
+        ? `${opt.spec} · upgraded to acoustic PVB laminate (+${ACOUSTIC_UPGRADE_PCT_LOW}–${ACOUSTIC_UPGRADE_PCT_HIGH}%, $${rate}–$${rateHigh}/m²)`
         : opt.spec,
       noisePct:       opt.noisePct,
       heatPct:        opt.heatPct,
       windows:        windows as WindowRow[],
       windowCount,
       total:          serverTotal,
+      totalHigh:      serverTotalHigh,
       quoteId:        quote.id,
       confirmToken,
     })

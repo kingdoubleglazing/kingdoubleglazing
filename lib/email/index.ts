@@ -42,6 +42,7 @@ export async function sendQuoteNotification(data: {
   windows: { heightMm: number; widthMm: number; quantity: number; secondStorey: boolean }[]
   windowCount: number
   total: number
+  totalHigh?: number
   quoteId: number
   confirmToken: string
 }) {

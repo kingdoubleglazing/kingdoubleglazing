@@ -2,7 +2,7 @@
 
 import { useState, useActionState, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { calculateQuote, ratePerSqm, ACOUSTIC_UPGRADE_PCT, type OptionKey, type WindowRow } from '@/data/pricing'
+import { calculateQuote, rateRange, ACOUSTIC_UPGRADE_PCT_LOW, ACOUSTIC_UPGRADE_PCT_HIGH, type OptionKey, type WindowRow } from '@/data/pricing'
 import { submitQuote, type QuoteState } from '@/app/(site)/actions/quote'
 import type { PricingOption } from '@/lib/types'
 import {
@@ -149,10 +149,17 @@ export function GlassComparisonTable({ options, secondStoreySurcharge, tinaSelf,
   const selectedOpt = selectedOption ? optionsMap[selectedOption] : null
   const canUpgradeAcoustic = !!selectedOpt && !selectedOpt.tech?.acousticPVB
   const acousticOn = acoustic && canUpgradeAcoustic
-  const rate = selectedOpt ? ratePerSqm(selectedOpt.pricePerSqm, acousticOn) : 0
+  const [rate, rateHigh] = selectedOpt ? rateRange(selectedOpt.pricePerSqm, acousticOn) : [0, 0]
+  const rateLabel = rateHigh !== rate ? `$${rate}–$${rateHigh}` : `$${rate}`
   const rawTotal =
     selectedOpt && validRows.length > 0 ? calculateQuote(rate, validRows, secondStoreySurcharge) : null
   const total = rawTotal ? Math.round(rawTotal / 10) * 10 : null
+  const rawTotalHigh =
+    selectedOpt && validRows.length > 0 ? calculateQuote(rateHigh, validRows, secondStoreySurcharge) : null
+  const totalHigh = rawTotalHigh ? Math.round(rawTotalHigh / 10) * 10 : null
+  const totalLabel = total
+    ? (totalHigh && totalHigh !== total ? `$${total.toLocaleString()} – $${totalHigh.toLocaleString()}` : `$${total.toLocaleString()}`)
+    : null
   const totalWindows = validRows.reduce((s, r) => s + r.quantity, 0)
   const totalSqm = validRows.reduce((s, r) => s + (r.heightMm / 1000) * (r.widthMm / 1000) * r.quantity, 0)
 
@@ -275,10 +282,10 @@ export function GlassComparisonTable({ options, secondStoreySurcharge, tinaSelf,
                   />
                   <span className="font-sans text-sm text-on-surface/80 leading-snug">
                     <span className="block font-semibold text-on-surface">
-                      Add acoustic PVB laminate (+{ACOUSTIC_UPGRADE_PCT}%)
+                      Add acoustic PVB laminate (+{ACOUSTIC_UPGRADE_PCT_LOW}–{ACOUSTIC_UPGRADE_PCT_HIGH}%)
                     </span>
                     Swaps in acoustic laminated glass to cut more traffic and tram noise.
-                    {' '}${ratePerSqm(selectedOpt.pricePerSqm, true)}/m² instead of ${selectedOpt.pricePerSqm}/m².
+                    {' '}About ${rateRange(selectedOpt.pricePerSqm, true)[0]}–${rateRange(selectedOpt.pricePerSqm, true)[1]}/m² instead of ${selectedOpt.pricePerSqm}/m². We confirm the exact price on site.
                   </span>
                 </label>
               ) : (
@@ -325,9 +332,9 @@ export function GlassComparisonTable({ options, secondStoreySurcharge, tinaSelf,
               className="font-display uppercase text-primary leading-none"
               style={{ fontSize: 'clamp(2rem,7vw,3.5rem)' }}
               aria-live="polite"
-              aria-label={total ? `Quote total: $${total.toLocaleString()}` : 'Enter your window measurements above'}
+              aria-label={totalLabel ? `Quote total: ${totalLabel}` : 'Enter your window measurements above'}
             >
-              {total ? `$${total.toLocaleString()}` : '—'}
+              {totalLabel ?? '—'}
             </p>
 
             {!total && (
@@ -342,16 +349,19 @@ export function GlassComparisonTable({ options, secondStoreySurcharge, tinaSelf,
                   {validRows.map((r, i) => {
                     const sqm = (r.heightMm / 1000) * (r.widthMm / 1000)
                     const opt = optionsMap[selectedOption]
-                    const rowCost =
-                      sqm * rate * r.quantity +
-                      (r.secondStorey ? secondStoreySurcharge * r.quantity : 0)
+                    const extra = r.secondStorey ? secondStoreySurcharge * r.quantity : 0
+                    const rowCost = sqm * rate * r.quantity + extra
+                    const rowCostHigh = sqm * rateHigh * r.quantity + extra
                     return (
                       <div key={i} className="flex justify-between gap-4 font-sans text-sm text-on-surface/70">
                         <span>
                           {r.heightMm}×{r.widthMm}mm · qty {r.quantity}
-                          {r.secondStorey ? ' · 2nd floor' : ''} · ${rate}/m²
+                          {r.secondStorey ? ' · 2nd floor' : ''} · {rateLabel}/m²
                         </span>
-                        <span className="shrink-0">${Math.round(rowCost).toLocaleString()}</span>
+                        <span className="shrink-0">
+                          ${Math.round(rowCost).toLocaleString()}
+                          {rateHigh !== rate ? `–$${Math.round(rowCostHigh).toLocaleString()}` : ''}
+                        </span>
                       </div>
                     )
                   })}
@@ -359,7 +369,7 @@ export function GlassComparisonTable({ options, secondStoreySurcharge, tinaSelf,
                   <div className="flex justify-between gap-4 font-sans text-sm font-semibold text-on-surface border-t border-surface-container-high pt-2 mt-2">
                     <span>Total area: {totalSqm.toFixed(2)} m²</span>
                     <span className="shrink-0">
-                      {optionsMap[selectedOption].label}{acousticOn ? ' + acoustic' : ''} · ${rate}/m²
+                      {optionsMap[selectedOption].label}{acousticOn ? ' + acoustic' : ''} · {rateLabel}/m²
                     </span>
                   </div>
                 </div>
@@ -468,7 +478,7 @@ export function GlassComparisonTable({ options, secondStoreySurcharge, tinaSelf,
                       {modalQuoteSummaryLabel ?? 'Your quote'}
                     </p>
                     <p className="font-display uppercase text-primary leading-none" style={{ fontSize: '2rem' }}>
-                      ${total.toLocaleString()}
+                      {totalLabel}
                     </p>
                     <p className="font-sans text-xs text-on-surface/60 mt-1">
                       {optionsMap[selectedOption].label}{acousticOn ? ' + acoustic PVB' : ''} · {totalWindows} window{totalWindows !== 1 ? 's' : ''} · {totalSqm.toFixed(2)} m²

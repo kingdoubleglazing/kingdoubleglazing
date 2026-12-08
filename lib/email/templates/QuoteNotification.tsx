@@ -25,6 +25,7 @@ interface Props {
   windows: WindowRow[]
   windowCount: number
   total: number
+  totalHigh?: number
   quoteId: number
   confirmUrl: string
 }
@@ -32,7 +33,7 @@ interface Props {
 export function QuoteNotificationEmail({
   name, email, phone, suburb,
   glassOption, glassLabel, glassSubLabel, glassSpec, noisePct, heatPct,
-  windows, windowCount, total,
+  windows, windowCount, total, totalHigh,
   quoteId, confirmUrl,
 }: Props) {
   const copy = siteConfig.emailCopy ?? {}
@@ -42,7 +43,7 @@ export function QuoteNotificationEmail({
   return (
     <Html lang="en">
       <Head />
-      <Preview>New quote from {name} · ${total.toLocaleString()} · Option {glassOption}</Preview>
+      <Preview>New quote from {name} · {money(total, totalHigh)} · Option {glassOption}</Preview>
       <Body style={body}>
         <Section style={header}>
           <Text style={brandText}>KING DOUBLE GLAZING</Text>
@@ -57,7 +58,7 @@ export function QuoteNotificationEmail({
           {/* Total */}
           <Section style={totalSection}>
             <Text style={totalLabel}>Quote total</Text>
-            <Text style={totalValue}>${total.toLocaleString()}</Text>
+            <Text style={totalValue}>{money(total, totalHigh)}</Text>
           </Section>
 
           {/* Contact */}
@@ -347,4 +348,9 @@ const footerText: React.CSSProperties = {
   color: '#777777',
   fontSize: 11,
   margin: 0,
+}
+
+function money(low: number, high?: number): string
+{
+  return high && high !== low ? `$${low.toLocaleString()} – $${high.toLocaleString()}` : `$${low.toLocaleString()}`
 }

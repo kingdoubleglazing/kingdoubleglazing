@@ -3,11 +3,20 @@ export type OptionKey = string
 export const SECOND_STOREY_SURCHARGE = 150 // flat per window, used as fallback default
 
 // Optional acoustic PVB laminate upgrade for glass that doesn't already include it.
-// Adds this percentage to the option's price per m² (not to the second-storey surcharge).
-export const ACOUSTIC_UPGRADE_PCT = 35
+// Adds 30 to 40% to the option's price per m² (not to the second-storey surcharge), so the
+// quote is shown as a range. The low end is what the form submits and the server re-checks.
+export const ACOUSTIC_UPGRADE_PCT_LOW = 30
+export const ACOUSTIC_UPGRADE_PCT_HIGH = 40
 
-export function ratePerSqm(pricePerSqm: number, acousticUpgrade: boolean): number {
-  return acousticUpgrade ? Math.round(pricePerSqm * (1 + ACOUSTIC_UPGRADE_PCT / 100)) : pricePerSqm
+export function ratePerSqm(pricePerSqm: number, upgradePct: number): number {
+  return Math.round(pricePerSqm * (1 + upgradePct / 100))
+}
+
+/** [low, high] price per m². Without the upgrade both ends are the plain price. */
+export function rateRange(pricePerSqm: number, acousticUpgrade: boolean): [number, number] {
+  return acousticUpgrade
+    ? [ratePerSqm(pricePerSqm, ACOUSTIC_UPGRADE_PCT_LOW), ratePerSqm(pricePerSqm, ACOUSTIC_UPGRADE_PCT_HIGH)]
+    : [pricePerSqm, pricePerSqm]
 }
 
 export interface WindowRow {
